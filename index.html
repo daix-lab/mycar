@@ -610,7 +610,7 @@ async function saveForm(){
     const saved = await call('mcSave', table, o);
     const list = DB[table]; const i = list.findIndex(r=>r.ID === saved.ID);
     if (i >= 0) list[i] = saved; else list.push(saved);
-    closeForm(); renderAll(); toast('保存しました');
+    mut++; closeForm(); renderAll(); toast('保存しました');
   });
 }
 async function delForm(){
@@ -620,7 +620,7 @@ async function delForm(){
   await busy(async ()=>{
     await call('mcDelete', table, row.ID);
     DB[table] = DB[table].filter(r=>r.ID !== row.ID);
-    closeForm(); renderAll(); toast('消しました');
+    mut++; closeForm(); renderAll(); toast('消しました');
   });
 }
 async function busy(fn){
@@ -638,7 +638,8 @@ function showTab(t){
   $('fab').hidden = (t === 'cost' || t === 'home');
   window.scrollTo(0,0);
 }
-function renderAll(){ renderHome(); renderRec(); renderFuel(); renderCost(); renderInfo(); }
+let mut = 0;   // 保存・削除した回数（起動中の読み直しが、あとの保存を上書きしないため）
+function renderAll(){ renderHome(); renderRec(); renderFuel(); renderCost(); renderInfo(); if (!DEMO){ try { localStorage.setItem('mcCache', JSON.stringify(DB)); } catch(e){} } }
 function findRow(table, id){ return DB[table].find(r=>r.ID === id); }
 
 document.addEventListener('click', e=>{
@@ -678,13 +679,19 @@ $('btnKm').onclick = ()=>openForm('記録', { 日付: ymd(today()), 種類:'走�
 // ───── 立ち上げ ─────
 (async function boot(){
   if (DEMO) $('demoBar').hidden = false;
+  const fix = tb=>{ Object.keys(TABLES).forEach(k=>{ tb[k] = (tb[k] || []).map(row=>{ const o = {}; TABLES[k].forEach(h=>o[h] = row[h] === undefined || row[h] === null ? '' : row[h]); o.ID = String(o.ID); return o; }); }); return tb; };
+  // 前回の内容が端末にあれば、先にそれで画面を出し、あとから最新に入れ替える（速く開くため）
+  let shown = false;
+  if (!DEMO){ try { const c = JSON.parse(localStorage.getItem('mcCache')); if (c && c['記録']){ DB = fix(c); $('boot').remove(); renderAll(); showTab('home'); shown = true; } } catch(e){} }
+  const m0 = mut;
   try {
     const r = await call('mcStart');
-    DB = r.tables;
-    Object.keys(TABLES).forEach(t=>{ DB[t] = (DB[t] || []).map(row=>{ const o = {}; TABLES[t].forEach(h=>o[h] = row[h] === undefined || row[h] === null ? '' : row[h]); o.ID = String(o.ID); return o; }); });
-    $('boot').remove();
-    renderAll(); showTab('home');
+    if (shown && mut !== m0) return;
+    DB = fix(r.tables);
+    if (!shown){ $('boot').remove(); showTab('home'); }
+    renderAll();
   } catch(e){
+    if (shown){ toast('最新を読めませんでした（前回の内容を表示中）', true); return; }
     // つなぎ先の確認用（合言葉は出さない。長さだけ）
     const diag = DEMO ? '' : '<div class="s" style="margin-top:14px;word-break:break-all">つなぎ先：'+esc(API.slice(0,48))+'…'+esc(API.slice(-8))+'（'+API.length+'文字）／合言葉 '+KEY.length+'文字／回線 '+(navigator.onLine?'あり':'なし')+'</div>';
     const devHint = /\/dev$/.test(API) ? '<div style="margin-top:12px;color:#c8372d;font-size:14px">つなぎ先が試験用のURL（/dev）です。スプシ側で、新しいリンクを作り直してください。</div>' : '';
