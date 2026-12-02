@@ -648,7 +648,9 @@ $('btnKm').onclick = ()=>openForm('記録', { 日付: ymd(today()), 種類:'走�
     $('boot').remove();
     renderAll(); showTab('home');
   } catch(e){
-    $('boot').innerHTML = '読み込めませんでした。<br>'+esc(e.message||e)+'<br><br><button class="btn" onclick="location.reload()">もう一度</button>';
+    // つなぎ先の確認用（合言葉は出さない。長さだけ）
+    const diag = DEMO ? '' : '<div class="s" style="margin-top:14px;word-break:break-all">つなぎ先：'+esc(API.slice(0,48))+'…'+esc(API.slice(-8))+'（'+API.length+'文字）／合言葉 '+KEY.length+'文字／回線 '+(navigator.onLine?'あり':'なし')+'</div>';
+    $('boot').innerHTML = '読み込めませんでした。<br>'+esc(e.message||e)+'<br><br><button class="btn" onclick="location.reload()">もう一度</button><br><br><button class="btn" onclick="try{localStorage.removeItem(\'mcApi\');localStorage.removeItem(\'mcKey\');}catch(e){}location.reload()">つなぎ先を消す</button>'+diag;
   }
 })();
 </script>
