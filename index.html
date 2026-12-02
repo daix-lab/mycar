@@ -625,8 +625,21 @@ async function delForm(){
   await busy(async ()=>{
     await call('mcDelete', table, row.ID);
     DB[table] = DB[table].filter(r=>r.ID !== row.ID);
-    mut++; closeForm(); renderAll(); toast('消しました');
+    mut++; closeForm(); renderAll(); toastUndo(table, row);
   });
+}
+// 消した直後に8秒だけ「元に戻す」を出す(同じ内容を新しい行として足し直す。並びは日付などで決まる)
+function toastUndo(table, row){
+  const t = $('toast'); clearTimeout(toast.h);
+  t.className = 'toast on'; t.style.pointerEvents = 'auto';
+  t.innerHTML = '消しました　<button class="btn" id="undoBtn" style="padding:4px 12px;margin-left:6px">元に戻す</button>';
+  const hide = ()=>{ t.className = 'toast'; t.style.pointerEvents = ''; };
+  toast.h = setTimeout(hide, 8000);
+  $('undoBtn').onclick = ()=>{ clearTimeout(toast.h); hide(); busy(async ()=>{
+    const o = Object.assign({}, row); delete o.ID;
+    const saved = await call('mcSave', table, o);
+    DB[table].push(saved); mut++; renderAll(); toast('元に戻しました');
+  }); };
 }
 async function busy(fn){
   $('loading').classList.add('on');
