@@ -7,117 +7,126 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#2f6690">
+<meta name="theme-color" content="#000000">
 <style>
 :root{
-  --bg:#f4f5f7; --card:#fff; --ink:#1f2328; --sub:#667085; --line:#e3e6ea;
-  --main:#2f6690; --mainSoft:#e6eff6;
-  --red:#c8372d; --redSoft:#fdecea; --org:#b86a00; --orgSoft:#fff3e0; --grn:#2e7d4f; --grnSoft:#e8f5ec; --gry:#8a8f98; --grySoft:#eef0f2;
+  color-scheme:dark;
+  --bg:#0b0b0c; --card:#1a1a1c; --card2:#222225; --ink:#f1f1f2; --sub:#9a9da4; --line:#2e2f33;
+  --main:#f1f1f2; --mainInk:#0b0b0c; --mainSoft:#2a2b30;
+  --red:#ff7a70; --redSoft:#3a1c1a; --org:#f0b24a; --orgSoft:#3a2b10; --grn:#5fd18a; --grnSoft:#14301f; --gry:#a0a3aa; --grySoft:#2a2b2f;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.5}
-button{font:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px calc(10px);display:flex;align-items:baseline;gap:10px}
+button{font:inherit;cursor:pointer;color:inherit}
+header{position:sticky;top:0;z-index:5;background:#000;color:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 header h1{font-size:18px;margin:0;font-weight:700}
-header .km{margin-left:auto;font-size:15px;opacity:.95}
-.demo{background:#fff7d6;color:#6b5200;font-size:13px;padding:6px 16px;border-bottom:1px solid #f0e2a8}
+header .km{margin-left:auto;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
+.demo{background:#3a2f10;color:#f0d98a;font-size:13px;padding:6px 16px;border-bottom:1px solid #4d3f17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main{padding:12px 12px 96px;max-width:640px;margin:0 auto}
 section.tab{display:none}
 section.tab.on{display:block}
-h2{font-size:15px;color:var(--sub);margin:18px 4px 8px;font-weight:600;display:flex;align-items:center;gap:8px}
-h2 .more{margin-left:auto;font-size:14px;color:var(--main);background:none;border:0;padding:4px}
-.card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hero{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:12px;background:var(--card)}
+h2{font-size:14px;color:var(--sub);margin:20px 4px 8px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
+h2 .more{margin-left:auto;font-size:13px;color:var(--ink);background:none;border:0;padding:4px;text-decoration:underline;text-underline-offset:3px}
+.card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:10px}
 .grow{flex:1;min-width:0}
-.t{font-weight:600}
-.s{font-size:13px;color:var(--sub)}
+.t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s.note{white-space:normal;font-size:12px;line-height:1.7;margin:4px 4px 10px}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .b-over{background:var(--redSoft);color:var(--red)}
 .b-soon{background:var(--orgSoft);color:var(--org)}
 .b-ok{background:var(--grnSoft);color:var(--grn)}
 .b-unk{background:var(--grySoft);color:var(--gry)}
-.b-plan{background:var(--mainSoft);color:var(--main)}
-.bar{height:6px;border-radius:3px;background:var(--grySoft);overflow:hidden;margin-top:6px}
+.b-plan{background:var(--mainSoft);color:var(--ink)}
+.bar{height:6px;border-radius:3px;background:var(--grySoft);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--grn)}
-.bar i.soon{background:#e39a2b}.bar i.over{background:var(--red)}
+.bar i.soon{background:var(--org)}.bar i.over{background:var(--red)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:var(--card);border-radius:12px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.stat .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-.stat .l{font-size:12px;color:var(--sub)}
-.btnRow{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
-.btn.main{background:var(--main);border-color:var(--main);color:#fff}
-.btn.danger{color:var(--red);border-color:#f1c6c2}
+.stat{background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;border:1px solid var(--line);min-width:0}
+.stat .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .l{font-size:11px;color:var(--sub);white-space:nowrap}
+.stat .l2{font-size:11px;color:var(--sub);white-space:nowrap;opacity:.75}
+.btnRow{display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:600;white-space:nowrap}
+.btn.main{background:var(--main);border-color:var(--main);color:var(--mainInk)}
+.btn.danger{color:var(--red);border-color:#5a2a27;background:transparent}
 .btn.wide{flex:1}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
-.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
-.chip.on{background:var(--main);color:#fff;border-color:var(--main)}
-input.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;margin-bottom:8px;background:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap;flex:none}
+.chip.on{background:var(--main);color:var(--mainInk);border-color:var(--main);font-weight:700}
+input.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;margin-bottom:8px;background:var(--card);color:var(--ink)}
 .list .card{cursor:pointer}
 .amt{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.month{font-size:13px;color:var(--sub);margin:14px 4px 6px;display:flex}
+.month{font-size:13px;color:var(--sub);margin:16px 4px 6px;display:flex;white-space:nowrap}
 .month span:last-child{margin-left:auto}
-.empty{color:var(--sub);text-align:center;padding:24px 8px;font-size:14px}
-.hbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
-.hbar .lab{width:110px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbar .track{flex:1;height:14px;background:var(--grySoft);border-radius:4px;overflow:hidden}
-.hbar .track i{display:block;height:100%;background:var(--main)}
-.hbar .num{width:86px;text-align:right;font-variant-numeric:tabular-nums}
-.yearSel{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
-.yearSel b{font-size:18px}
+.empty{color:var(--sub);text-align:center;padding:24px 8px;font-size:14px;line-height:1.8}
+.hbar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.hbar .lab{width:96px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .track{flex:1;height:12px;background:var(--grySoft);border-radius:4px;overflow:hidden}
+.hbar .track i{display:block;height:100%;background:#d4d5d9}
+.hbar .num{width:84px;flex:none;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yearSel{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 10px}
+.yearSel b{font-size:18px;min-width:5em;text-align:center}
 table.kv{width:100%;border-collapse:collapse;font-size:14px}
-table.kv td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-table.kv td:first-child{color:var(--sub);width:40%}
+table.kv td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.kv tr:last-child td{border-bottom:0}
+table.kv td:first-child{color:var(--sub);width:36%;white-space:nowrap}
 table.kv tr{cursor:pointer}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;border:0;background:none;padding:8px 0 10px;font-size:12px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button .i{font-size:20px;line-height:1}
-nav button.on{color:var(--main);font-weight:700}
-.fab{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:30px;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:6}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:8px 0 10px;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+nav button .i{font-size:20px;line-height:1;filter:grayscale(1) opacity(.7)}
+nav button.on{color:#fff;font-weight:700}
+nav button.on .i{filter:none}
+.fab{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--main);color:var(--mainInk);font-size:30px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.6);z-index:6}
 .fab[hidden]{display:none}
 /* 入力の画面 */
-.sheetBg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sheetBg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end;justify-content:center}
 .sheetBg.on{display:flex}
-.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
-.sheet h3{margin:0 0 12px;font-size:18px}
+.sheet{background:#151517;border:1px solid var(--line);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 14px;font-size:18px}
 .f{margin-bottom:12px}
-.f label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
-.f input,.f select,.f textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+.f label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px;white-space:nowrap}
+.f input,.f select,.f textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#0b0b0c;color:var(--ink);font-family:inherit}
 .f textarea{min-height:70px}
 .f .seg{display:flex;flex-wrap:wrap;gap:6px}
-.f .seg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:14px}
-.f .seg button.on{background:var(--main);border-color:var(--main);color:#fff}
+.f .seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;font-size:14px;white-space:nowrap}
+.f .seg button.on{background:var(--main);border-color:var(--main);color:var(--mainInk);font-weight:700}
 .f.check label{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink)}
 .f.check input{width:22px;height:22px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hint{font-size:12px;color:var(--sub);margin-top:4px}
-.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;display:none;max-width:90vw}
+.hint{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a2a2d;border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;display:none;max-width:90vw}
 .toast.on{display:block}
-.toast.err{background:var(--red)}
-.loading{position:fixed;inset:0;background:rgba(255,255,255,.6);z-index:40;display:none;align-items:center;justify-content:center;font-weight:600}
+.toast.err{background:#7a2620;border-color:#a33a32}
+.loading{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none;align-items:center;justify-content:center;font-weight:600}
 .loading.on{display:flex}
 .boot{padding:40px 16px;text-align:center;color:var(--sub)}
 </style>
 </head>
 <body>
 <header><h1>🚗 マイカー帳</h1><span class="km" id="hdKm"></span></header>
-<div class="demo" id="demoBar" hidden>お試し中です（この端末の中だけのデータ）。スプシにつなぐには、スプシ側で作ったURLを開いてください。</div>
+<div class="demo" id="demoBar" hidden>お試し中（この端末の中だけのデータ）</div>
 
 <main>
   <div class="boot" id="boot">読み込んでいます…</div>
 
   <!-- ホーム -->
   <section class="tab" id="tab-home">
+    <img class="hero" src="hero.jpg" alt="" width="1000" height="563">
     <div class="stats" id="homeStats"></div>
     <div class="btnRow" style="margin-top:10px">
-      <button class="btn main wide" id="btnKm">走行距離を入れる</button>
+      <button class="btn main wide" id="btnKm">走行距離</button>
       <button class="btn wide" id="btnFuelQuick">給油した</button>
+      <button class="btn wide" id="btnRecQuick">記録を足す</button>
     </div>
     <h2>期限が近いもの</h2>
     <div id="homeDeadlines"></div>
     <h2>次にやる点検・交換<button class="more" data-go="info" data-sub="items">目安を直す</button></h2>
     <div id="homeItems"></div>
-    <h2>予定・買ったけどまだ付けていない物</h2>
+    <h2>予定・買ったけど未装着</h2>
     <div id="homePlans"></div>
   </section>
 
@@ -142,7 +151,7 @@ nav button.on{color:var(--main);font-weight:700}
     <div class="card" id="costMonths"></div>
     <h2>種類ごと</h2>
     <div class="card" id="costKinds"></div>
-    <div class="s" style="margin:8px 4px">「済」と「購入済」の記録の費用と、給油の金額を足しています。費用が空の記録は入りません。</div>
+    <div class="s note">費用は「済」「購入済」の記録と給油の金額の合計です<br>費用が空の記録は入りません</div>
   </section>
 
   <!-- 車の情報 -->
@@ -190,7 +199,7 @@ const TABLES = {
 };
 const KINDS = ['整備','点検・車検','パーツ・カスタム','洗車','手続き','走行距離','その他'];
 const STATES = ['済','予定','購入済','検討中'];
-const STATE_LABEL = { '済':'済', '予定':'予定', '購入済':'買った・まだ付けていない', '検討中':'検討中' };
+const STATE_LABEL = { '済':'済', '予定':'予定', '購入済':'未装着', '検討中':'検討中' };
 
 // ───── サーバー呼び出し ─────
 async function call(fn, ...args){
@@ -365,7 +374,7 @@ function leftText(i){
   const parts = [];
   if (i.leftKm !== null) parts.push(i.leftKm < 0 ? kmf(-i.leftKm)+'過ぎ' : 'あと'+kmf(i.leftKm));
   if (i.leftDays !== null) parts.push(i.leftDays < 0 ? (-i.leftDays)+'日過ぎ' : 'あと'+i.leftDays+'日');
-  return parts.join('・') || '前回が分からない';
+  return parts.join(' ・ ') || '前回が不明';
 }
 function renderHome(){
   const ck = curKm();
@@ -375,16 +384,16 @@ function renderHome(){
                    + DB['給油'].filter(r=>String(r.日付).startsWith(pre)).reduce((a,r)=>a+(num(r.金額円)||0),0);
   const f = fuelCalc();
   $('homeStats').innerHTML =
-    '<div class="stat"><div class="v">'+(ck ? Math.round(ck.km).toLocaleString() : '—')+'</div><div class="l">いまの走行距離 km</div></div>'+
-    '<div class="stat"><div class="v">'+yen(sum(m))+'</div><div class="l">今月の費用（今年 '+yen(sum(y))+'）</div></div>'+
-    '<div class="stat"><div class="v">'+(f.avg ? f.avg.toFixed(1) : '—')+'</div><div class="l">平均燃費 km/L</div></div>';
+    '<div class="stat"><div class="v">'+(ck ? Math.round(ck.km).toLocaleString() : '—')+'</div><div class="l">走行距離 km</div><div class="l2">&nbsp;</div></div>'+
+    '<div class="stat"><div class="v">'+yen(sum(m))+'</div><div class="l">今月の費用</div><div class="l2">今年 '+yen(sum(y))+'</div></div>'+
+    '<div class="stat"><div class="v">'+(f.avg ? f.avg.toFixed(1) : '—')+'</div><div class="l">平均燃費 km/L</div><div class="l2">&nbsp;</div></div>';
 
   // 期限
   const dl = DB['期限'].map(r=>({ r, i: deadlineInfo(r) })).filter(x=>x.i).sort((a,b)=>a.i.date-b.i.date);
   $('homeDeadlines').innerHTML = dl.length ? dl.map(x=>{
     const t = x.i.left < 0 ? (-x.i.left)+'日過ぎ' : x.i.left === 0 ? '今日' : 'あと'+x.i.left+'日';
     return '<div class="card row" data-edit="期限" data-id="'+esc(x.r.ID)+'"><div class="grow"><div class="t">'+esc(x.r.項目)+'</div><div class="s">'+jp(ymd(x.i.date))+(x.r.毎年?'（毎年）':'')+(x.r.メモ?' ・ '+esc(x.r.メモ):'')+'</div></div>'+badge(x.i.level, t)+'</div>';
-  }).join('') : '<div class="empty">期限はまだありません（車の情報 →「期限」で足せます）</div>';
+  }).join('') : '<div class="empty">期限はまだありません<br>車の情報 →「期限」で足せます</div>';
 
   // 点検・交換
   const order = { over:0, soon:1, ok:2, unk:3 };
@@ -393,12 +402,13 @@ function renderHome(){
   const lvTxt = { over:'過ぎています', soon:'そろそろ', ok:'まだ大丈夫', unk:'前回が不明' };
   $('homeItems').innerHTML = items.length ? items.map(x=>{
     const p = x.i.prog === null ? null : Math.max(0, Math.min(1, x.i.prog));
-    const next = [x.i.nextKm ? kmf(x.i.nextKm) : '', x.i.nextDate ? jp(ymd(x.i.nextDate)) : ''].filter(String).join(' か ');
-    return '<div class="card"><div class="row"><div class="grow"><div class="t">'+esc(x.it.項目)+'</div>'+
-      '<div class="s">'+(x.i.lastDate||x.i.lastKm ? '前回 '+[jp(x.i.lastDate), x.i.lastKm ? kmf(x.i.lastKm) : ''].filter(String).join('・') : '前回の記録なし')+(next ? '　次 '+next : '')+'</div></div>'+
-      '<div style="text-align:right">'+badge(x.i.level, lvTxt[x.i.level])+'<div class="s">'+esc(leftText(x.i))+'</div></div></div>'+
+    const next = [x.i.nextKm ? kmf(x.i.nextKm) : '', x.i.nextDate ? jp(ymd(x.i.nextDate)) : ''].filter(String).join(' / ');
+    const last = x.i.lastDate||x.i.lastKm ? [jp(x.i.lastDate), x.i.lastKm ? kmf(x.i.lastKm) : ''].filter(String).join(' ・ ') : 'なし';
+    return '<div class="card"><div class="row"><div class="t grow">'+esc(x.it.項目)+'</div>'+badge(x.i.level, lvTxt[x.i.level])+'</div>'+
+      '<div class="s" style="margin-top:2px">前回　'+esc(last)+'</div>'+
+      '<div class="row" style="gap:8px"><div class="s grow">次回　'+esc(next || '—')+'</div><div class="s" style="flex:none;color:var(--ink)">'+esc(leftText(x.i))+'</div></div>'+
       (p === null ? '' : '<div class="bar"><i class="'+(x.i.level==='over'?'over':x.i.level==='soon'?'soon':'')+'" style="width:'+(p*100).toFixed(0)+'%"></i></div>')+
-      '<div class="btnRow" style="margin-top:8px"><button class="btn" data-done="'+esc(x.it.ID)+'">やった（記録する）</button></div></div>';
+      '<div class="btnRow" style="margin-top:10px"><button class="btn wide" data-done="'+esc(x.it.ID)+'">やった（記録する）</button></div></div>';
   }).join('') : '<div class="empty">目安がまだありません</div>';
 
   // 予定・購入済
@@ -413,7 +423,7 @@ function recCard(r){
   const st = r.状態 && r.状態 !== '済' ? badge(r.状態==='検討中'?'unk':'plan', STATE_LABEL[r.状態]||r.状態)+' ' : '';
   const sub = [r.日付 ? jp(r.日付) : '日付なし', r.種類, num(r.走行距離km) ? kmf(num(r.走行距離km)) : '', r.店].filter(String).join(' ・ ');
   return '<div class="card row" data-edit="記録" data-id="'+esc(r.ID)+'"><div class="grow"><div class="t">'+st+esc(r.内容)+'</div><div class="s">'+esc(sub)+'</div>'+
-    (r.メモ ? '<div class="s" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.メモ)+'</div>' : '')+'</div>'+
+    (r.メモ ? '<div class="s" style="opacity:.8">'+esc(r.メモ)+'</div>' : '')+'</div>'+
     (num(r.費用円) ? '<div class="amt">'+yen(num(r.費用円))+'</div>' : '')+'</div>';
 }
 function renderRec(){
@@ -445,16 +455,16 @@ function renderFuel(){
   const yr = rows.filter(r=>String(r.日付).startsWith(y));
   const lastPrice = rows.find(r=>num(r.金額円) && num(r.給油量L));
   $('fuelStats').innerHTML =
-    '<div class="stat"><div class="v">'+(f.last ? f.last.toFixed(1) : '—')+'</div><div class="l">前回の燃費 km/L</div></div>'+
+    '<div class="stat"><div class="v">'+(f.last ? f.last.toFixed(1) : '—')+'</div><div class="l">前回燃費 km/L</div></div>'+
     '<div class="stat"><div class="v">'+(f.avg ? f.avg.toFixed(1) : '—')+'</div><div class="l">平均燃費 km/L</div></div>'+
-    '<div class="stat"><div class="v">'+yen(yr.reduce((a,r)=>a+(num(r.金額円)||0),0))+'</div><div class="l">今年のガソリン代</div></div>';
+    '<div class="stat"><div class="v">'+yen(yr.reduce((a,r)=>a+(num(r.金額円)||0),0))+'</div><div class="l">今年の給油代</div></div>';
   $('fuelList').innerHTML = rows.length ? rows.map(r=>{
     const e = f.eff[r.ID];
     const unit = num(r.金額円) && num(r.給油量L) ? Math.round(num(r.金額円)/num(r.給油量L))+'円/L' : '';
-    const sub = [jp(r.日付), num(r.走行距離km) ? kmf(num(r.走行距離km)) : '', unit, r.満タン ? '満タン' : '少しだけ', r.スタンド].filter(String).join(' ・ ');
-    return '<div class="card row" data-edit="給油" data-id="'+esc(r.ID)+'"><div class="grow"><div class="t">'+(num(r.給油量L)!==null?num(r.給油量L).toFixed(1)+'L':'')+(e ? '　<span class="badge b-ok">'+e.toFixed(1)+' km/L</span>' : '')+'</div><div class="s">'+esc(sub)+'</div></div>'+
+    const sub = [num(r.走行距離km) ? kmf(num(r.走行距離km)) : '', unit, r.満タン ? '満タン' : '少し', r.スタンド].filter(String).join(' ・ ');
+    return '<div class="card row" data-edit="給油" data-id="'+esc(r.ID)+'"><div class="grow"><div class="t">'+jp(r.日付)+'　'+(num(r.給油量L)!==null?num(r.給油量L).toFixed(1)+'L':'')+(e ? '　<span class="badge b-ok">'+e.toFixed(1)+' km/L</span>' : '')+'</div><div class="s">'+esc(sub)+'</div></div>'+
       (num(r.金額円) ? '<div class="amt">'+yen(num(r.金額円))+'</div>' : '')+'</div>';
-  }).join('') : '<div class="empty">給油の記録はまだありません。<br>給油のたびに「走行距離・量・金額」を入れると、燃費が出ます。</div>';
+  }).join('') : '<div class="empty">給油の記録はまだありません<br>給油のたびに走行距離・量・金額を入れると<br>燃費が出ます</div>';
 }
 
 // ───── 画面：費用 ─────
@@ -475,7 +485,7 @@ function renderCost(){
   const used = months.filter(v=>v>0).length;
   $('costStats').innerHTML =
     '<div class="stat"><div class="v">'+yen(total)+'</div><div class="l">'+costYear+'年の合計</div></div>'+
-    '<div class="stat"><div class="v">'+yen(used ? total/used : 0)+'</div><div class="l">月の平均（使った月）</div></div>'+
+    '<div class="stat"><div class="v">'+yen(used ? total/used : 0)+'</div><div class="l">月の平均</div></div>'+
     '<div class="stat"><div class="v">'+yen(fuelSum)+'</div><div class="l">ガソリン代</div></div>';
   const mx = Math.max(...months, 1);
   $('costMonths').innerHTML = months.map((v,i)=>'<div class="hbar"><span class="lab">'+(i+1)+'月</span><span class="track"><i style="width:'+(v/mx*100)+'%"></i></span><span class="num">'+(v?yen(v):'—')+'</span></div>').join('');
@@ -495,12 +505,13 @@ function renderInfo(){
     html = Object.keys(groups).length ? Object.entries(groups).map(([g,rs])=>'<h2>'+esc(g)+'</h2><div class="card"><table class="kv">'+
       rs.map(r=>'<tr data-edit="車の情報" data-id="'+esc(r.ID)+'"><td>'+esc(r.項目)+'</td><td>'+esc(r.内容)+'</td></tr>').join('')+'</table></div>').join('')
       : '<div class="empty">まだありません</div>';
-    html += '<div class="s" style="margin:10px 4px">パスワードやカードの番号は、ここには入れないでください（スプシに残るため）。</div>';
+    html += '<div class="s note">パスワード・カード番号は入れないでください<br>（スプシに残るため）</div>';
   } else if (infoSub === 'items'){
-    html = '<div class="s" style="margin:4px 4px 8px">「距離」と「月」のどちらか早いほうで、ホームに「そろそろ」と出ます。前回は、記録で「点検項目」を選んだ「済」の行から自動で取ります。</div>' +
+    html = '<div class="s note">距離と月のどちらか早い方で、ホームに「そろそろ」と出ます<br>前回は、記録で「点検項目」を選んだ「済」の行から取ります</div>' +
       DB['点検項目'].map(it=>{ const i = itemInfo(it);
-        const rule = [num(it.間隔km) ? kmf(num(it.間隔km))+'ごと' : '', num(it.間隔月) ? num(it.間隔月)+'か月ごと' : ''].filter(String).join('・') || '目安なし';
-        return '<div class="card" data-edit="点検項目" data-id="'+esc(it.ID)+'" style="cursor:pointer"><div class="t">'+esc(it.項目)+'</div><div class="s">'+esc(rule)+'　前回 '+(esc([jp(i.lastDate), i.lastKm ? kmf(i.lastKm) : ''].filter(String).join('・')) || '不明')+'</div>'+(it.メモ?'<div class="s">'+esc(it.メモ)+'</div>':'')+'</div>'; }).join('');
+        const rule = [num(it.間隔km) ? kmf(num(it.間隔km))+'ごと' : '', num(it.間隔月) ? num(it.間隔月)+'か月ごと' : ''].filter(String).join(' ・ ') || '目安なし';
+        
+        return '<div class="card" data-edit="点検項目" data-id="'+esc(it.ID)+'" style="cursor:pointer"><div class="t">'+esc(it.項目)+'</div><div class="s">'+esc(rule)+'</div><div class="s">前回　'+(esc([jp(i.lastDate), i.lastKm ? kmf(i.lastKm) : ''].filter(String).join(' ・ ')) || '不明')+'</div>'+(it.メモ?'<div class="s" style="opacity:.8">'+esc(it.メモ)+'</div>':'')+'</div>'; }).join('');
   } else {
     html = DB['期限'].slice().sort((a,b)=>a.期限日<b.期限日?-1:1).map(r=>'<div class="card" data-edit="期限" data-id="'+esc(r.ID)+'" style="cursor:pointer"><div class="t">'+esc(r.項目)+'</div><div class="s">'+jp(r.期限日)+(r.毎年?'（毎年）':'')+(r.メモ?' ・ '+esc(r.メモ):'')+'</div></div>').join('') || '<div class="empty">まだありません</div>';
   }
@@ -514,8 +525,8 @@ const FORMS = {
     ['走行距離km','num','例：76800'],['費用円','num','例：3300'],['店','text','例：イエローハット'],['量','text','例：3.7L'],
     ['状態','seg',STATES],['点検項目','select'],['メモ','area'] ]},
   '給油': { title:'給油', fields:[ ['日付','date'],['走行距離km','num','メーターの総走行距離'],['給油量L','num','例：30.5'],['金額円','num','例：4900'],['満タン','check','満タンまで入れた'],['スタンド','text','例：エネオス'],['メモ','area'] ]},
-  '点検項目': { title:'点検・交換の目安', fields:[ ['項目','text'],['間隔km','num','例：5000（空ならkmでは見ない）'],['間隔月','num','例：12（空なら月では見ない）'],['前回日付','date'],['前回km','num'],['メモ','area'] ],
-    hint:'前回日付・前回km は、記録に「済」の行がないときだけ使います。' },
+  '点検項目': { title:'点検・交換の目安', fields:[ ['項目','text'],['間隔km','num','例：5000（空なら見ない）'],['間隔月','num','例：12（空なら見ない）'],['前回日付','date'],['前回km','num'],['メモ','area'] ],
+    hint:'前回日付・前回km は、記録に「済」の行が<br>ないときだけ使います' },
   '期限': { title:'期限', fields:[ ['項目','text','例：車検'],['期限日','date'],['毎年','check','毎年くりかえす'],['メモ','area'] ]},
   '車の情報': { title:'車の情報', fields:[ ['区分','text','例：部品の型番'],['項目','text','例：ワイパー'],['内容','area'] ]}
 };
@@ -532,7 +543,7 @@ function openForm(table, row){
       h += '<div class="f"><label>'+esc(label)+'</label><div class="seg" data-k="'+k+'">'+opt.map(o=>'<button type="button" data-v="'+esc(o)+'" class="'+(o===val?'on':'')+'">'+esc(STATE_LABEL[o]&&k==='状態'?STATE_LABEL[o]:o)+'</button>').join('')+'</div></div>';
     } else if (type === 'select'){
       const items = DB['点検項目'].map(i=>i.項目);
-      h += '<div class="f"><label>点検項目（選ぶと、ホームの「次にやる」に反映）</label><select data-k="'+k+'"><option value="">なし</option>'+items.map(o=>'<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>';
+      h += '<div class="f"><label>点検項目</label><select data-k="'+k+'"><option value="">なし</option>'+items.map(o=>'<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select><div class="hint">選ぶと、ホームの「次にやる」に反映されます</div></div>';
     } else if (type === 'check'){
       h += '<div class="f check"><label><input type="checkbox" data-k="'+k+'"'+(val?' checked':'')+'>'+esc(opt)+'</label></div>';
     } else if (type === 'area'){
@@ -543,7 +554,7 @@ function openForm(table, row){
     }
   });
   if (table === '記録') h += '<datalist id="dlNames">'+[...new Set(DB['記録'].map(r=>r.内容).filter(String))].slice(0,200).map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
-  if (spec.hint) h += '<div class="hint" style="margin-bottom:12px">'+esc(spec.hint)+'</div>';
+  if (spec.hint) h += '<div class="hint" style="margin-bottom:12px">'+spec.hint+'</div>';
   h += '<div class="btnRow">'+(v.ID ? '<button class="btn danger" id="fDel">消す</button>' : '')+'<button class="btn wide" id="fCancel">やめる</button><button class="btn main wide" id="fSave">保存</button></div>';
   $('sheet').innerHTML = h;
   $('sheet').querySelectorAll('.seg').forEach(seg=>seg.addEventListener('click', e=>{
@@ -605,7 +616,7 @@ function showTab(t){
   tab = t;
   document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on', s.id === 'tab-'+t));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.tab === t));
-  $('fab').hidden = (t === 'cost');
+  $('fab').hidden = (t === 'cost' || t === 'home');
   window.scrollTo(0,0);
 }
 function renderAll(){ renderHome(); renderRec(); renderFuel(); renderCost(); renderInfo(); }
@@ -636,6 +647,7 @@ $('fab').onclick = ()=>{
   else openForm('記録', { 日付:d, 種類:'整備', 状態:'済' });
 };
 $('btnFuelQuick').onclick = ()=>openForm('給油', { 日付: ymd(today()), 満タン:'○' });
+$('btnRecQuick').onclick = ()=>openForm('記録', { 日付: ymd(today()), 種類:'整備', 状態:'済' });
 $('btnKm').onclick = ()=>openForm('記録', { 日付: ymd(today()), 種類:'走行距離', 内容:'走行距離の記録', 状態:'済' });
 
 // ───── 立ち上げ ─────
