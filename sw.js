@@ -1,6 +1,6 @@
 // 画面のファイルだけをスマホに保存して、すばやく開けるようにする。
 // 記録のデータ（スプシとのやり取り）は保存しない。
-const CACHE = 'mycar-v15';   // 画面を新しくしたら数字を上げる
+const CACHE = 'mycar-v16';   // 画面を新しくしたら数字を上げる
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './hero.jpg', './car.png', './car_body.png', './car_light.png', './car_wheel1.png', './car_wheel2.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

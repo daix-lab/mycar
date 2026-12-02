@@ -541,7 +541,7 @@ function renderInfo(){
       : '<div class="empty">まだありません</div>';
     html += '<div class="s note">パスワード・カード番号は入れないでください<br>（スプシに残るため）</div>';
   } else if (infoSub === 'items'){
-    html = '<div class="s note">距離と月のどちらか早い方で、ホームに「そろそろ」と出ます<br>前回は、記録で「点検項目」を選んだ「済」の行から取ります</div>' +
+    html = '<div class="s note">距離か月の早い方で「そろそろ」と出ます<br>前回は、記録の「点検項目」の「済」から取ります</div>' +
       DB['点検項目'].map(it=>{ const i = itemInfo(it);
         const rule = [num(it.間隔km) ? kmf(num(it.間隔km))+'ごと' : '', num(it.間隔月) ? num(it.間隔月)+'か月ごと' : ''].filter(String).join(' ・ ') || '目安なし';
         
