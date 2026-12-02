@@ -1,3 +1,5 @@
+# 注意：2026-12-02 から icon-192.png / icon-512.png は、ユーザーが用意した画像（車の正面＋歯車とレンチ）から作っている。
+# このプログラムを実行すると、そのアイコンが上書きされるので、実行しない。
 # アイコン（黒い四角に白い車）を作る。python tools/make_icons.py で icon-192.png / icon-512.png ができる
 from PIL import Image, ImageDraw
 def make(size, path):
