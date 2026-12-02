@@ -19,7 +19,8 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.5}
 button{font:inherit;cursor:pointer;color:inherit}
 header{position:sticky;top:0;z-index:5;background:#000;color:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
-header h1{font-size:18px;margin:0;font-weight:700}
+header h1{font-size:18px;margin:0;font-weight:700;display:flex;align-items:center;gap:8px}
+header .logo{flex:none}
 header .km{margin-left:auto;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
 .demo{background:#3a2f10;color:#f0d98a;font-size:13px;padding:6px 16px;border-bottom:1px solid #4d3f17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main{padding:12px 12px 96px;max-width:640px;margin:0 auto}
@@ -107,7 +108,7 @@ nav button.on .i{filter:none}
 </style>
 </head>
 <body>
-<header><h1>🚗 マイカー帳</h1><span class="km" id="hdKm"></span></header>
+<header><h1><svg class="logo" viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><rect x="1" y="9" width="26" height="7" rx="2.5" fill="#27895a"/><polygon points="6,9.5 9.5,3.5 19,3.5 23,9.5" fill="#27895a"/><polygon points="8.3,8.5 10.6,5 13.4,5 13.4,8.5" fill="#0b0b0c"/><polygon points="15,8.5 15,5 18.2,5 20.6,8.5" fill="#0b0b0c"/><circle cx="7.5" cy="16" r="3.3" fill="#0b0b0c" stroke="#27895a" stroke-width="1.8"/><circle cx="20.5" cy="16" r="3.3" fill="#0b0b0c" stroke="#27895a" stroke-width="1.8"/></svg>マイカー帳</h1><span class="km" id="hdKm"></span></header>
 <div class="demo" id="demoBar" hidden>お試し中（この端末の中だけのデータ）</div>
 
 <main>
@@ -122,6 +123,8 @@ nav button.on .i{filter:none}
       <button class="btn wide" id="btnFuelQuick">給油した</button>
       <button class="btn wide" id="btnRecQuick">記録を足す</button>
     </div>
+    <h2>洗車</h2>
+    <div id="homeWash"></div>
     <h2>期限が近いもの</h2>
     <div id="homeDeadlines"></div>
     <h2>次にやる点検・交換<button class="more" data-go="info" data-sub="items">目安を直す</button></h2>
@@ -388,6 +391,21 @@ function renderHome(){
     '<div class="stat"><div class="v">'+yen(sum(m))+'</div><div class="l">今月の費用</div><div class="l2">今年 '+yen(sum(y))+'</div></div>'+
     '<div class="stat"><div class="v">'+(f.avg ? f.avg.toFixed(1) : '—')+'</div><div class="l">平均燃費 km/L</div><div class="l2">&nbsp;</div></div>';
 
+  // 洗車
+  const washes = DB['記録'].filter(r=>r.種類 === '洗車' && r.状態 === '済' && r.日付).sort((a,b)=>a.日付 < b.日付 ? 1 : -1);
+  let wh = '';
+  if (washes.length){
+    const last = washes[0], days = Math.max(0, -daysTo(parseD(last.日付)));
+    const lv = days >= 28 ? 'soon' : 'ok';
+    const yr = washes.filter(r=>String(r.日付).startsWith(y)).length;
+    const recent = washes.slice(0, 6);
+    const span = recent.length > 1 ? (parseD(recent[0].日付) - parseD(recent[recent.length-1].日付)) / 86400000 / (recent.length - 1) : null;
+    const sub2 = ['今年 '+yr+'回', span ? '平均 約'+Math.round(span)+'日ごと' : ''].filter(String).join(' ・ ');
+    wh += '<div class="card" data-edit="記録" data-id="'+esc(last.ID)+'" style="cursor:pointer"><div class="row"><div class="grow"><div class="t">前回　'+jp(last.日付)+'</div><div class="s">'+esc([last.内容, last.店, num(last.費用円) ? yen(num(last.費用円)) : ''].filter(String).join(' ・ '))+'</div></div>'+badge(lv, days === 0 ? '今日' : days+'日前')+'</div><div class="s" style="margin-top:4px">'+esc(sub2)+'</div></div>';
+  } else wh += '<div class="empty" style="padding:12px 8px">まだ洗車の記録がありません</div>';
+  wh += '<div class="btnRow"><button class="btn wide" data-wash="洗車機">洗車機</button><button class="btn wide" data-wash="手洗い">手洗い</button><button class="btn wide" data-wash="コイン洗車">コイン洗車</button></div><div class="s note" style="margin:6px 4px 0">洗った方法を押すと、費用の入力から始まります</div>';
+  $('homeWash').innerHTML = wh;
+
   // 期限
   const dl = DB['期限'].map(r=>({ r, i: deadlineInfo(r) })).filter(x=>x.i).sort((a,b)=>a.i.date-b.i.date);
   $('homeDeadlines').innerHTML = dl.length ? dl.map(x=>{
@@ -630,6 +648,12 @@ document.addEventListener('click', e=>{
     const it = findRow('点検項目', done.dataset.done); const ck = curKm();
     openForm('記録', { 日付: ymd(today()), 種類:'整備', 内容: it.項目 + (/清掃/.test(it.項目) ? '' : 'の交換'), 状態:'済', 点検項目: it.項目, 走行距離km: '' , メモ:'' });
     if (ck) $('sheet').querySelector('[data-k="走行距離km"]').placeholder = '今わかっている距離：' + kmf(ck.km);
+    return;
+  }
+  const wa = e.target.closest('[data-wash]');
+  if (wa){
+    openForm('記録', { 日付: ymd(today()), 種類:'洗車', 内容:'洗車（'+wa.dataset.wash+'）', 状態:'済' });
+    const c = $('sheet').querySelector('[data-k="費用円"]'); if (c) c.focus();
     return;
   }
   const ed = e.target.closest('[data-edit]'); if (ed){ openForm(ed.dataset.edit, Object.assign({}, findRow(ed.dataset.edit, ed.dataset.id))); return; }
