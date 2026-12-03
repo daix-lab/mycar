@@ -29,10 +29,16 @@ header .logo{flex:none}
 .carAnim .cb,.carAnim .cl{left:0;top:0;width:100%;height:100%}
 .carAnim .cl{opacity:0;animation:carGlow 3s ease-in-out 3s infinite;filter:brightness(1.25) saturate(1.1)}
 .carAnim .gl{position:absolute;border-radius:50%;pointer-events:none;opacity:0;animation:carGlow 3s ease-in-out 3s infinite;background:radial-gradient(circle,#fff 0,#fffbd0 25%,rgba(255,235,120,.75) 50%,rgba(255,225,90,0) 72%)}
-.carAnim .g1{left:-6%;top:28%;width:30%;height:46%}
-.carAnim .g2{left:40.5%;top:26%;width:30%;height:46%}
+.carAnim .g1{left:-9%;top:28%;width:30%;height:46%}
+.carAnim .g2{left:37.5%;top:26%;width:30%;height:46%}
 @keyframes carGlow{0%,100%{opacity:0}40%,60%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.carAnim,.carAnim .cl,.carAnim .gl{animation:none}}
+.carBox{position:relative;display:inline-block;vertical-align:middle;margin-right:2px}
+.carBox .carAnim{margin-right:0}
+.carBox .sm{position:absolute;z-index:4;left:52px;top:11px;width:13px;height:11px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(235,238,245,.8) 45%,rgba(220,225,235,0) 72%);animation:carSmoke 1.3s ease-out 1.5s both}
+.carBox .s2{left:58px;top:14px;animation-delay:1.7s}
+.carBox .s3{left:48px;top:15px;animation-delay:1.9s}
+@keyframes carSmoke{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.7}100%{opacity:0;transform:translate(8px,-3px) scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.carAnim,.carAnim .cl,.carAnim .gl,.carBox .sm{animation:none}}
 header .km{margin-left:auto;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
 .demo{background:#3a2f10;color:#f0d98a;font-size:13px;padding:6px 16px;border-bottom:1px solid #4d3f17}
 main{padding:12px 12px 96px;max-width:640px;margin:0 auto}
@@ -125,7 +131,7 @@ nav button.on .i{filter:none}
 </style>
 </head>
 <body>
-<header><h1><span class="logo carAnim" aria-hidden="true"><img class="cb" src="car3_off.png" alt=""><img class="cl" src="car3_on.png" alt=""><i class="gl g1"></i><i class="gl g2"></i></span>マイカー帳</h1><span class="km" id="hdKm"></span></header>
+<header><h1><span class="carBox logo" aria-hidden="true"><span class="carAnim"><img class="cb" src="car3_off.png" alt=""><img class="cl" src="car3_on.png" alt=""><i class="gl g1"></i><i class="gl g2"></i></span><i class="sm"></i><i class="sm s2"></i><i class="sm s3"></i></span>マイカー帳</h1><span class="km" id="hdKm"></span></header>
 <div class="demo" id="demoBar" hidden>お試し中（この端末の中だけのデータ）</div>
 
 <main>
