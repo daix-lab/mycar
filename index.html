@@ -29,7 +29,7 @@ header .logo{flex:none}
 .carAnim .cb,.carAnim .cl{left:0;top:0;width:100%;height:100%}
 .carAnim .cl{opacity:0;animation:carGlow 3s ease-in-out 3s infinite;filter:brightness(1.25) saturate(1.1)}
 .carAnim .gl{position:absolute;border-radius:50%;pointer-events:none;opacity:0;animation:carGlow 3s ease-in-out 3s infinite;background:radial-gradient(circle,#fff 0,#fffbd0 25%,rgba(255,235,120,.75) 50%,rgba(255,225,90,0) 72%)}
-.carAnim .g1{left:-9%;top:28%;width:30%;height:46%}
+.carAnim .g1{left:-9%;top:26%;width:30%;height:46%}
 .carAnim .g2{left:37.5%;top:26%;width:30%;height:46%}
 @keyframes carGlow{0%,100%{opacity:0}40%,60%{opacity:1}}
 .carBox{position:relative;display:inline-block;vertical-align:middle;margin-right:2px}
@@ -673,6 +673,10 @@ function showTab(t){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.tab === t));
   $('fab').hidden = (t === 'cost' || t === 'home');
   window.scrollTo(0,0);
+  replayCar();
+}
+function replayCar(){   // タブを切り替えるたびに、左上の車を最初から動かす
+  try { const b = document.querySelector('.carBox'); if (b) b.getAnimations({subtree:true}).forEach(a=>{ a.cancel(); a.play(); }); } catch(e){}
 }
 let mut = 0;   // 保存・削除した回数（起動中の読み直しが、あとの保存を上書きしないため）
 function renderAll(){ renderHome(); renderRec(); renderFuel(); renderCost(); renderInfo(); if (!DEMO){ try { localStorage.setItem('mcCache', JSON.stringify(DB)); } catch(e){} } }
