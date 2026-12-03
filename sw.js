@@ -1,7 +1,7 @@
 // 画面のファイルだけをスマホに保存して、すばやく開けるようにする。
 // 記録のデータ（スプシとのやり取り）は保存しない。
-const CACHE = 'mycar-v16';   // 画面を新しくしたら数字を上げる
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './hero.jpg', './car.png', './car_body.png', './car_light.png', './car_wheel1.png', './car_wheel2.png'];
+const CACHE = 'mycar-v17';   // 画面を新しくしたら数字を上げる
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './hero.jpg', './car.png', './car3_off.png', './car3_on.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));

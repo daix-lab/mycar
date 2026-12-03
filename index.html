@@ -21,16 +21,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 header{position:sticky;top:0;z-index:5;background:#000;color:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 header h1{font-size:18px;margin:0;font-weight:700;display:flex;align-items:center;gap:8px}
 header .logo{flex:none}
-/* 左上の車:タイヤが回り、ライトが3秒ごとにゆっくり点滅(動きを減らす設定の端末では止める) */
-.carAnim{position:relative;display:inline-block;width:36px;height:14.4px;vertical-align:middle}
+/* 左上の車(斜め前の絵):ライトが3秒ごとにゆっくり点滅(動きを減らす設定の端末では止める) */
+.carAnim{position:relative;display:inline-block;width:48px;height:26px;vertical-align:middle;margin-right:2px}
 .carAnim img{position:absolute;display:block}
 .carAnim .cb,.carAnim .cl{left:0;top:0;width:100%;height:100%}
-.carAnim .cw{top:55.97%;width:17.79%;animation:carSpin 1s linear infinite}
-.carAnim .w1{left:11.49%}.carAnim .w2{left:76.34%}
 .carAnim .cl{opacity:0;animation:carGlow 3s ease-in-out infinite}
-@keyframes carSpin{to{transform:rotate(360deg)}}
 @keyframes carGlow{0%,100%{opacity:0}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.carAnim .cw,.carAnim .cl{animation:none}}
+@media (prefers-reduced-motion:reduce){.carAnim .cl{animation:none}}
 header .km{margin-left:auto;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
 .demo{background:#3a2f10;color:#f0d98a;font-size:13px;padding:6px 16px;border-bottom:1px solid #4d3f17}
 main{padding:12px 12px 96px;max-width:640px;margin:0 auto}
@@ -123,7 +120,7 @@ nav button.on .i{filter:none}
 </style>
 </head>
 <body>
-<header><h1><span class="logo carAnim" aria-hidden="true"><img class="cb" src="car_body.png" alt=""><img class="cl" src="car_light.png" alt=""><img class="cw w1" src="car_wheel1.png" alt=""><img class="cw w2" src="car_wheel2.png" alt=""></span>マイカー帳</h1><span class="km" id="hdKm"></span></header>
+<header><h1><span class="logo carAnim" aria-hidden="true"><img class="cb" src="car3_off.png" alt=""><img class="cl" src="car3_on.png" alt=""></span>マイカー帳</h1><span class="km" id="hdKm"></span></header>
 <div class="demo" id="demoBar" hidden>お試し中（この端末の中だけのデータ）</div>
 
 <main>
