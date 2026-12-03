@@ -23,14 +23,16 @@ header h1{font-size:18px;margin:0;font-weight:700;display:flex;align-items:cente
 header .logo{flex:none}
 /* 左上の車(斜め前の絵):ライトが3秒ごとにゆっくり点滅(動きを減らす設定の端末では止める) */
 .carAnim{position:relative;overflow:visible;display:inline-block;width:48px;height:26px;vertical-align:middle;margin-right:2px}
+.carAnim{transform-origin:50% 60%;animation:carDrive 1.8s cubic-bezier(.15,.6,.25,1) both}
+@keyframes carDrive{0%{transform:translate(16px,-7px) scale(.03);opacity:0}8%{opacity:1}100%{transform:none;opacity:1}}
 .carAnim img{position:absolute;display:block}
 .carAnim .cb,.carAnim .cl{left:0;top:0;width:100%;height:100%}
-.carAnim .cl{opacity:0;animation:carGlow 3s ease-in-out infinite;filter:brightness(1.25) saturate(1.1)}
-.carAnim .gl{position:absolute;border-radius:50%;pointer-events:none;opacity:0;animation:carGlow 3s ease-in-out infinite;background:radial-gradient(circle,#fff 0,#fffbd0 25%,rgba(255,235,120,.75) 50%,rgba(255,225,90,0) 72%)}
+.carAnim .cl{opacity:0;animation:carGlow 3s ease-in-out 1.8s infinite;filter:brightness(1.25) saturate(1.1)}
+.carAnim .gl{position:absolute;border-radius:50%;pointer-events:none;opacity:0;animation:carGlow 3s ease-in-out 1.8s infinite;background:radial-gradient(circle,#fff 0,#fffbd0 25%,rgba(255,235,120,.75) 50%,rgba(255,225,90,0) 72%)}
 .carAnim .g1{left:-3%;top:28%;width:30%;height:46%}
 .carAnim .g2{left:40.5%;top:26%;width:30%;height:46%}
 @keyframes carGlow{0%,100%{opacity:0}40%,60%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.carAnim .cl,.carAnim .gl{animation:none}}
+@media (prefers-reduced-motion:reduce){.carAnim,.carAnim .cl,.carAnim .gl{animation:none}}
 header .km{margin-left:auto;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
 .demo{background:#3a2f10;color:#f0d98a;font-size:13px;padding:6px 16px;border-bottom:1px solid #4d3f17}
 main{padding:12px 12px 96px;max-width:640px;margin:0 auto}
