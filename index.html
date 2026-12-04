@@ -120,6 +120,8 @@ nav button.on .i{filter:none}
 .f .seg button.on{background:var(--main);border-color:var(--main);color:var(--mainInk);font-weight:700}
 .f.check label{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink)}
 .f.check input{width:22px;height:22px}
+.f.check{display:inline-block;margin-right:24px}
+.hid{opacity:.5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hint{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.7}
 .toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a2a2d;border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;display:none;max-width:90vw}
@@ -220,7 +222,7 @@ const TABLES = {
   '記録':     ['ID','日付','種類','内容','走行距離km','費用円','店','量','メモ','状態','点検項目'],
   '給油':     ['ID','日付','走行距離km','給油量L','金額円','満タン','スタンド','メモ'],
   '点検項目': ['ID','項目','間隔km','間隔月','前回日付','前回km','メモ'],
-  '期限':     ['ID','項目','期限日','毎年','メモ'],
+  '期限':     ['ID','項目','期限日','毎年','メモ','非表示'],
   '車の情報': ['ID','区分','項目','内容']
 };
 const KINDS = ['整備','点検・車検','パーツ・カスタム','洗車','手続き','走行距離','その他'];
@@ -430,7 +432,7 @@ function renderHome(){
   $('homeWash').innerHTML = wh;
 
   // 期限
-  const dl = DB['期限'].map(r=>({ r, i: deadlineInfo(r) })).filter(x=>x.i).sort((a,b)=>a.i.date-b.i.date);
+  const dl = DB['期限'].filter(r=>!r.非表示).map(r=>({ r, i: deadlineInfo(r) })).filter(x=>x.i).sort((a,b)=>a.i.date-b.i.date);
   $('homeDeadlines').innerHTML = dl.length ? dl.map(x=>{
     const t = x.i.left < 0 ? (-x.i.left)+'日過ぎ' : x.i.left === 0 ? '今日' : 'あと'+x.i.left+'日';
     return '<div class="card row" data-edit="期限" data-id="'+esc(x.r.ID)+'"><div class="grow"><div class="t">'+esc(x.r.項目)+'</div><div class="s">'+jp(ymd(x.i.date))+(x.r.毎年?'（毎年）':'')+(x.r.メモ?' ・ '+esc(x.r.メモ):'')+'</div></div>'+badge(x.i.level, t)+'</div>';
@@ -555,7 +557,7 @@ function renderInfo(){
         
         return '<div class="card" data-edit="点検項目" data-id="'+esc(it.ID)+'" style="cursor:pointer"><div class="t">'+esc(it.項目)+'</div><div class="s">'+esc(rule)+'</div><div class="s">前回　'+(esc([jp(i.lastDate), i.lastKm ? kmf(i.lastKm) : ''].filter(String).join(' ・ ')) || '不明')+'</div>'+(it.メモ?'<div class="s" style="opacity:.8">'+esc(it.メモ)+'</div>':'')+'</div>'; }).join('');
   } else {
-    html = DB['期限'].slice().sort((a,b)=>a.期限日<b.期限日?-1:1).map(r=>'<div class="card" data-edit="期限" data-id="'+esc(r.ID)+'" style="cursor:pointer"><div class="t">'+esc(r.項目)+'</div><div class="s">'+jp(r.期限日)+(r.毎年?'（毎年）':'')+(r.メモ?' ・ '+esc(r.メモ):'')+'</div></div>').join('') || '<div class="empty">まだありません</div>';
+    html = DB['期限'].slice().sort((a,b)=>(a.非表示?1:0)-(b.非表示?1:0) || (a.期限日<b.期限日?-1:1)).map(r=>'<div class="card'+(r.非表示?' hid':'')+'" data-edit="期限" data-id="'+esc(r.ID)+'" style="cursor:pointer"><div class="t">'+esc(r.項目)+(r.非表示?'（非表示）':'')+'</div><div class="s">'+jp(r.期限日)+(r.毎年?'（毎年）':'')+(r.メモ?' ・ '+esc(r.メモ):'')+'</div></div>').join('') || '<div class="empty">まだありません</div>';
   }
   $('infoBody').innerHTML = html;
 }
@@ -569,7 +571,8 @@ const FORMS = {
   '給油': { title:'給油', fields:[ ['日付','date'],['走行距離km','num','メーターの総走行距離'],['給油量L','num','例：30.5'],['金額円','num','例：4900'],['満タン','check','満タンまで入れた'],['スタンド','text','例：エネオス'],['メモ','area'] ]},
   '点検項目': { title:'点検・交換の目安', fields:[ ['項目','text'],['間隔km','num','例：5000（空なら見ない）'],['間隔月','num','例：12（空なら見ない）'],['前回日付','date'],['前回km','num'],['メモ','area'] ],
     hint:'前回日付・前回km は、記録に「済」の行が<br>ないときだけ使います' },
-  '期限': { title:'期限', fields:[ ['項目','text','例：車検'],['期限日','date'],['毎年','check','毎年くりかえす'],['メモ','area'] ]},
+  '期限': { title:'期限', fields:[ ['項目','text','例：車検'],['期限日','date'],['毎年','check','毎年くりかえす'],['非表示','check','非表示'],['メモ','area'] ],
+    hint:'「非表示」にすると、ホームの「期限が近いもの」に出ません<br>（車の情報の「期限」には残ります）' },
   '車の情報': { title:'車の情報', fields:[ ['区分','text','例：部品の型番'],['項目','text','例：ワイパー'],['内容','area'] ]}
 };
 let editing = null;
