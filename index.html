@@ -334,12 +334,17 @@ function kmPerDay(){
 // 点検・交換の項目ごとに、前回と次回を出す
 function itemInfo(it){
   const done = DB['記録'].filter(r=>r.点検項目 === it.項目 && r.状態 === '済' && r.日付).sort((a,b)=>a.日付 < b.日付 ? 1 : -1);
-  let lastDate = done[0] ? done[0].日付 : (it.前回日付 || '');
+  // 手で入れた前回日付が、記録の「済」より新しいときは、手で入れたほうを使う
+  const manual = it.前回日付 && (!done[0] || String(it.前回日付) > String(done[0].日付));
+  let lastDate = manual ? it.前回日付 : done[0] ? done[0].日付 : '';
   let lastKm = null;
-  for (const r of done){ if (num(r.走行距離km)){ lastKm = num(r.走行距離km); break; } }
-  if (lastKm === null) lastKm = num(it.前回km);
-  // 日付は新しい記録にあるのに距離がないとき：その日の距離を、ほかの記録から推定する
-  if (done[0] && !num(done[0].走行距離km)) lastKm = estKmAt(done[0].日付) ?? lastKm;
+  if (manual) lastKm = num(it.前回km);
+  else {
+    for (const r of done){ if (num(r.走行距離km)){ lastKm = num(r.走行距離km); break; } }
+    if (lastKm === null) lastKm = num(it.前回km);
+    // 日付は新しい記録にあるのに距離がないとき：その日の距離を、ほかの記録から推定する
+    if (done[0] && !num(done[0].走行距離km)) lastKm = estKmAt(done[0].日付) ?? lastKm;
+  }
   const ck = curKm(), iKm = num(it.間隔km), iMo = num(it.間隔月);
   let leftKm = null, leftDays = null, nextKm = null, nextDate = null;
   if (iKm && lastKm !== null && ck){ nextKm = lastKm + iKm; leftKm = nextKm - ck.km; }
@@ -570,7 +575,7 @@ const FORMS = {
     ['状態','seg',STATES],['点検項目','select'],['メモ','area'] ]},
   '給油': { title:'給油', fields:[ ['日付','date'],['走行距離km','num','メーターの総走行距離'],['給油量L','num','例：30.5'],['金額円','num','例：4900'],['満タン','check','満タンまで入れた'],['スタンド','text','例：エネオス'],['メモ','area'] ]},
   '点検項目': { title:'点検・交換の目安', fields:[ ['項目','text'],['間隔km','num','例：5000（空なら見ない）'],['間隔月','num','例：12（空なら見ない）'],['前回日付','date'],['前回km','num'],['メモ','area'] ],
-    hint:'前回日付・前回km は、記録に「済」の行が<br>ないときだけ使います' },
+    hint:'前回日付は、記録の「済」より新しいときに使います<br>（古いときは、記録の「済」が優先されます）' },
   '期限': { title:'期限', fields:[ ['項目','text','例：車検'],['期限日','date'],['毎年','check','毎年くりかえす'],['非表示','check','非表示'],['メモ','area'] ],
     hint:'「非表示」にすると、ホームの「期限が近いもの」に出ません<br>（車の情報の「期限」には残ります）' },
   '車の情報': { title:'車の情報', fields:[ ['区分','text','例：部品の型番'],['項目','text','例：ワイパー'],['内容','area'] ]}
