@@ -141,7 +141,7 @@ nav button.on .i{filter:none}
 
   <!-- ホーム -->
   <section class="tab" id="tab-home">
-    <video class="hero" src="hero.mp4" poster="hero_poster.jpg" autoplay loop muted playsinline preload="auto" width="960" height="540"></video>
+    <video class="hero" id="heroVideo" src="hero.mp4" poster="hero_poster.jpg" autoplay muted playsinline preload="auto" width="960" height="540"></video>
     <div class="stats" id="homeStats"></div>
     <div class="btnRow" style="margin-top:10px">
       <button class="btn main wide" id="btnKm">走行距離</button>
@@ -725,6 +725,12 @@ $('btnRecQuick').onclick = ()=>openForm('記録', { 日付: ymd(today()), 種類
 $('btnKm').onclick = ()=>openForm('記録', { 日付: ymd(today()), 種類:'走行距離', 内容:'走行距離の記録', 状態:'済' });
 
 // ───── 立ち上げ ─────
+// ホーム上部の動画:開いたときに1回だけ流し、タップするたびにもう1回流す
+(function(){
+  const v = document.getElementById('heroVideo'); if (!v) return;
+  v.style.cursor = 'pointer';
+  v.addEventListener('click', () => { try { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(()=>{}); } catch(e){} });
+})();
 (async function boot(){
   if (DEMO) $('demoBar').hidden = false;
   const fix = tb=>{ Object.keys(TABLES).forEach(k=>{ tb[k] = (tb[k] || []).map(row=>{ const o = {}; TABLES[k].forEach(h=>o[h] = row[h] === undefined || row[h] === null ? '' : row[h]); o.ID = String(o.ID); return o; }); }); return tb; };
