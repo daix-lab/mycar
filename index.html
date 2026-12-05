@@ -176,6 +176,7 @@ nav button.on .i{filter:none}
   <section class="tab" id="tab-cost">
     <div class="yearSel"><button class="btn" id="yPrev">◀</button><b id="yLab"></b><button class="btn" id="yNext">▶</button></div>
     <div class="stats" id="costStats"></div>
+    <div class="stats" id="costStats2" style="margin-top:8px"></div>
     <h2>月ごと</h2>
     <div class="card" id="costMonths"></div>
     <h2>種類ごと</h2>
@@ -350,7 +351,10 @@ function itemInfo(it){
   let prog = null;
   if (leftKm !== null && iKm) prog = 1 - leftKm / iKm;
   if (leftDays !== null && iMo){ const p = 1 - leftDays / (iMo * 30.4); prog = prog === null ? p : Math.max(prog, p); }
-  return { lastDate, lastKm, nextKm, nextDate, leftKm, leftDays, level, prog, hasRule: !!(iKm || iMo) };
+  // 距離の目安に着く日（推定）：1日あたりの走行距離から出す
+  let predDate = null; const kpd = kmPerDay();
+  if (leftKm !== null && leftKm > 0 && kpd && kpd > 0){ const d = new Date(today()); d.setDate(d.getDate() + Math.round(leftKm / kpd)); predDate = d; }
+  return { lastDate, lastKm, nextKm, nextDate, leftKm, leftDays, level, prog, predDate, hasRule: !!(iKm || iMo) };
 }
 // ある日の走行距離の推定（前後の記録から按分）
 function estKmAt(dateStr){
@@ -447,6 +451,7 @@ function renderHome(){
       '<div class="s" style="margin-top:2px">前回　'+esc(last)+'</div>'+
       '<div class="s">次回　'+esc(next || '—')+'</div>'+
       '<div class="s" style="color:var(--ink);font-weight:600">'+esc(leftText(x.i))+'</div>'+
+      (x.i.predDate ? '<div class="s">距離だと　約'+(x.i.predDate.getFullYear()===today().getFullYear()?'':x.i.predDate.getFullYear()+'年')+(x.i.predDate.getMonth()+1)+'月ごろ（推定）</div>' : '')+
       (p === null ? '' : '<div class="bar"><i class="'+(x.i.level==='over'?'over':x.i.level==='soon'?'soon':'')+'" style="width:'+(p*100).toFixed(0)+'%"></i></div>')+
       '<div class="btnRow" style="margin-top:10px"><button class="btn wide" data-done="'+esc(x.it.ID)+'">やった（記録する）</button></div></div>';
   }).join('') : '<div class="empty">目安がまだありません</div>';
@@ -529,6 +534,21 @@ function renderFuel(){
   }).join('') : '<div class="empty">給油の記録はまだありません<br>給油のたびに走行距離・量・金額を入れると<br>燃費が出ます</div>';
 }
 
+// 期間（日付から日付まで）に走った距離：給油と記録の走行距離から按分（推定）。データのある期間だけ数える
+function kmInYear(y){
+  const pts = [];
+  DB['記録'].forEach(r=>{ const k = num(r.走行距離km), x = parseD(r.日付); if (k && x && r.状態 === '済') pts.push([x,k]); });
+  DB['給油'].forEach(r=>{ const k = num(r.走行距離km), x = parseD(r.日付); if (k && x) pts.push([x,k]); });
+  if (pts.length < 2) return null;
+  pts.sort((a,b)=>a[0]-b[0]);
+  const first = pts[0][0], last = pts[pts.length-1][0];
+  const s = new Date(Math.max(+new Date(y,0,1), +first)), e = new Date(Math.min(+new Date(y,11,31), +last));
+  if ((e - s) / 86400000 < 30) return null;
+  const at = d=>{ let b = pts[0], a = pts[pts.length-1]; for (const p of pts){ if (p[0] <= d) b = p; } for (let i = pts.length-1; i >= 0; i--){ if (pts[i][0] >= d) a = pts[i]; }
+    return +a[0] === +b[0] ? b[1] : b[1] + (a[1]-b[1]) * (d - b[0]) / (a[0]-b[0]); };
+  return { km: at(e) - at(s), from: s, to: e };
+}
+
 // ───── 画面：費用 ─────
 let costYear = today().getFullYear();
 function renderCost(){
@@ -549,6 +569,13 @@ function renderCost(){
     '<div class="stat"><div class="v">'+yen(total)+'</div><div class="l">'+costYear+'年の合計</div></div>'+
     '<div class="stat"><div class="v">'+yen(used ? total/used : 0)+'</div><div class="l">月の平均</div></div>'+
     '<div class="stat"><div class="v">'+yen(fuelSum)+'</div><div class="l">ガソリン代</div></div>';
+  const ky = kmInYear(costYear);
+  $('costStats2').innerHTML = ky && ky.km > 0 ?
+    '<div class="stat"><div class="v">'+Math.round(total/ky.km)+'円</div><div class="l">1kmあたり</div></div>'+
+    '<div class="stat"><div class="v">'+(fuelSum ? (fuelSum/ky.km).toFixed(1)+'円' : '—')+'</div><div class="l">うちガソリン</div></div>'+
+    '<div class="stat"><div class="v">'+Math.round(ky.km).toLocaleString()+'km</div><div class="l">走った距離（推定）</div></div>'+
+    '<div class="s note" style="grid-column:1/-1">'+jp(ymd(ky.from))+'〜'+jp(ymd(ky.to))+'の距離で割っています（給油・記録の距離から出した推定）</div>'
+    : '<div class="s note">距離の記録が足りないため、1kmあたりは出せません（30日以上の間の給油か記録が要ります）</div>';
   const mx = Math.max(...months, 1);
   $('costMonths').innerHTML = months.map((v,i)=>'<div class="hbar"><span class="lab">'+(i+1)+'月</span><span class="track"><i style="width:'+(v/mx*100)+'%"></i></span><span class="num">'+(v?yen(v):'—')+'</span></div>').join('');
   const ks = Object.entries(kinds).sort((a,b)=>b[1]-a[1]); const kx = Math.max(...ks.map(k=>k[1]), 1);
