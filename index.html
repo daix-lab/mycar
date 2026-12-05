@@ -279,6 +279,7 @@ function demoSeed(){
       {ID:id(),項目:'エアフィルター',間隔km:30000,間隔月:24,前回日付:'',前回km:'',メモ:''},
       {ID:id(),項目:'エアコンフィルター',間隔km:15000,間隔月:12,前回日付:'',前回km:'',メモ:''},
       {ID:id(),項目:'タイヤ',間隔km:'',間隔月:36,前回日付:'2026-05-16',前回km:71680,メモ:'溝5.3mm'},
+      {ID:id(),項目:'タイヤローテーション',間隔km:5000,間隔月:6,前回日付:'',前回km:'',メモ:'前後を入れ替える(仮)'},
       {ID:id(),項目:'補機バッテリー',間隔km:'',間隔月:36,前回日付:'',前回km:'',メモ:'前回が分からない'}
     ],
     '期限': [
@@ -696,7 +697,7 @@ document.addEventListener('click', e=>{
   const done = e.target.closest('[data-done]');
   if (done){
     const it = findRow('点検項目', done.dataset.done); const ck = curKm();
-    openForm('記録', { 日付: ymd(today()), 種類:'整備', 内容: it.項目 + (/清掃/.test(it.項目) ? '' : 'の交換'), 状態:'済', 点検項目: it.項目, 走行距離km: '' , メモ:'' });
+    openForm('記録', { 日付: ymd(today()), 種類:'整備', 内容: it.項目 + (/清掃|ローテーション/.test(it.項目) ? '' : 'の交換'), 状態:'済', 点検項目: it.項目, 走行距離km: '' , メモ:'' });
     if (ck) $('sheet').querySelector('[data-k="走行距離km"]').placeholder = '今わかっている距離：' + kmf(ck.km);
     return;
   }
