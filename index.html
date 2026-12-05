@@ -168,6 +168,7 @@ nav button.on .i{filter:none}
   <!-- 給油 -->
   <section class="tab" id="tab-fuel">
     <div class="stats" id="fuelStats"></div>
+    <div id="fuelChart"></div>
     <div class="list" id="fuelList" style="margin-top:8px"></div>
   </section>
 
@@ -487,8 +488,30 @@ function renderRec(){
 }
 
 // ───── 画面：給油 ─────
+// 燃費の推移グラフ（給油ごとの燃費を、日付の順に折れ線で）
+function fuelChart(f){
+  const el = $('fuelChart');
+  const pts = DB['給油'].filter(r=>f.eff[r.ID] && parseD(r.日付)).sort((a,b)=>a.日付 < b.日付 ? -1 : 1).slice(-24).map(r=>({ d:r.日付, v:f.eff[r.ID] }));
+  if (pts.length < 2){ el.innerHTML = ''; return; }
+  const W = 340, H = 170, L = 34, R = 10, T = 14, B = 24;
+  const vs = pts.map(p=>p.v), avg = f.avg || (vs.reduce((a,b)=>a+b,0) / vs.length);
+  let lo = Math.floor(Math.min(...vs, avg) - 1), hi = Math.ceil(Math.max(...vs, avg) + 1); if (hi - lo < 4) hi = lo + 4;
+  const x = i => L + (W - L - R) * (pts.length === 1 ? .5 : i / (pts.length - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let s = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="燃費の推移グラフ">';
+  const step = (hi - lo) > 10 ? 4 : (hi - lo) > 6 ? 2 : 1;
+  for (let g = Math.ceil(lo / step) * step; g <= hi; g += step) s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#2e2f33"/><text x="'+(L-5)+'" y="'+(y(g)+4)+'" font-size="10" fill="#9a9da4" text-anchor="end">'+g+'</text>';
+  s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(avg)+'" y2="'+y(avg)+'" stroke="#f0b24a" stroke-dasharray="4 3"/><text x="'+(W-R)+'" y="'+(y(avg)-4)+'" font-size="10" fill="#f0b24a" text-anchor="end">平均 '+avg.toFixed(1)+'</text>';
+  s += '<polyline fill="none" stroke="#5fd18a" stroke-width="2" stroke-linejoin="round" points="'+pts.map((p,i)=>x(i).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')+'"/>';
+  pts.forEach((p,i)=>{ s += '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.v).toFixed(1)+'" r="3.5" fill="#5fd18a"/>'; });
+  const last = pts[pts.length-1], li = pts.length - 1;
+  s += '<text x="'+Math.min(x(li), W-R-12)+'" y="'+(y(last.v)-8)+'" font-size="11" fill="#f1f1f2" text-anchor="middle">'+last.v.toFixed(1)+'</text>';
+  [0, li].forEach(i=>{ const d = parseD(pts[i].d); s += '<text x="'+x(i)+'" y="'+(H-7)+'" font-size="10" fill="#9a9da4" text-anchor="'+(i?'end':'start')+'">'+(d.getFullYear()%100)+'/'+(d.getMonth()+1)+'/'+d.getDate()+'</text>'; });
+  s += '</svg>';
+  el.innerHTML = '<div class="card" style="margin-top:8px"><div class="t" style="font-size:14px">燃費の推移 <span class="s">km/L・給油ごと</span></div>'+s+'</div>';
+}
 function renderFuel(){
   const f = fuelCalc();
+  fuelChart(f);
   const y = String(today().getFullYear());
   const rows = DB['給油'].slice().sort((a,b)=> (b.日付||'') < (a.日付||'') ? -1 : 1);
   const yr = rows.filter(r=>String(r.日付).startsWith(y));
