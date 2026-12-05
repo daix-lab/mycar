@@ -252,44 +252,33 @@ const Demo = {
   async mcDelete(t, id){ const d = this.load(); d[t] = d[t].filter(r=>r.ID !== id); this.keep(d); return true; }
 };
 function demoSeed(){
+  // お試し用のダミーデータ（実際の記録ではありません）
   let n = 0; const id = ()=>'d'+(++n);
   const R = (日付,種類,内容,走行距離km,費用円,店,状態,点検項目,メモ)=>({ID:id(),日付,種類,内容,走行距離km,費用円,店,量:'',メモ:メモ||'',状態,点検項目:点検項目||''});
   return {
     '記録': [
-      R('2026-05-16','整備','オイル交換',71680,'','STS川越','済','エンジンオイル','納車時・無料'),
-      R('2026-05-16','整備','オイルエレメント交換',71680,'','STS川越','済','オイルエレメント'),
-      R('2026-05-23','整備','エアコンフィルター清掃',72000,'','','済','エアコンフィルター','綺麗だった'),
-      R('2026-05-27','整備','エアフィルター交換','',788,'Amazon','済','エアフィルター'),
-      R('2026-05-31','パーツ・カスタム','ダッシュボードカバー 装着','',2363,'Amazon','済'),
-      R('2026-06-19','パーツ・カスタム','ウインカーバルブ交換','',9287,'Amazon','済','','T20'),
-      R('2026-08-10','整備','ワコーズ ヒューエルワン投入',74000,2200,'Amazon','済'),
-      R('2026-10-25','整備','オイル交換','',0,'イエローハット','済','エンジンオイル'),
-      R('2026-11-20','洗車','エネオス 洗車','',750,'エネオス','済'),
-      R('','パーツ・カスタム','カシムラ タイヤ空気圧センサー KD-220','','','Amazon','検討中','','5,898円'),
-      R('2026-06-04','パーツ・カスタム','未塗装樹脂専用コーティング剤','',1536,'Amazon','購入済')
+      R('2026-01-10','整備','オイル交換',50000,3000,'○○オート','済','エンジンオイル','ダミー'),
+      R('2026-02-15','整備','エアコンフィルター交換',51000,1500,'○○オート','済','エアコンフィルター'),
+      R('2026-03-20','洗車','洗車',51500,800,'△△スタンド','済'),
+      R('2026-04-05','パーツ・カスタム','サンプルのパーツ','',2000,'ネット通販','済'),
+      R('','パーツ・カスタム','気になるパーツ（検討中の例）','','','ネット通販','検討中','','3,000円')
     ],
     '給油': [
-      {ID:id(),日付:'2026-10-01',走行距離km:75200,給油量L:28.1,金額円:4580,満タン:'○',スタンド:'エネオス',メモ:''},
-      {ID:id(),日付:'2026-10-28',走行距離km:76010,給油量L:30.2,金額円:4890,満タン:'○',スタンド:'エネオス',メモ:''},
-      {ID:id(),日付:'2026-11-25',走行距離km:76850,給油量L:31.0,金額円:5020,満タン:'○',スタンド:'エネオス',メモ:''}
+      {ID:id(),日付:'2026-03-01',走行距離km:51000,給油量L:30.0,金額円:4800,満タン:'○',スタンド:'△△スタンド',メモ:''},
+      {ID:id(),日付:'2026-03-20',走行距離km:51500,給油量L:28.0,金額円:4500,満タン:'○',スタンド:'△△スタンド',メモ:''},
+      {ID:id(),日付:'2026-04-10',走行距離km:52000,給油量L:29.0,金額円:4650,満タン:'○',スタンド:'△△スタンド',メモ:''}
     ],
     '点検項目': [
-      {ID:id(),項目:'エンジンオイル',間隔km:5000,間隔月:12,前回日付:'',前回km:'',メモ:''},
-      {ID:id(),項目:'オイルエレメント',間隔km:10000,間隔月:24,前回日付:'',前回km:'',メモ:''},
-      {ID:id(),項目:'エアフィルター',間隔km:30000,間隔月:24,前回日付:'',前回km:'',メモ:''},
+      {ID:id(),項目:'エンジンオイル',間隔km:5000,間隔月:12,前回日付:'2026-01-10',前回km:50000,メモ:''},
       {ID:id(),項目:'エアコンフィルター',間隔km:15000,間隔月:12,前回日付:'',前回km:'',メモ:''},
-      {ID:id(),項目:'タイヤ',間隔km:'',間隔月:36,前回日付:'2026-05-16',前回km:71680,メモ:'溝5.3mm'},
-      {ID:id(),項目:'タイヤローテーション',間隔km:5000,間隔月:6,前回日付:'',前回km:'',メモ:'前後を入れ替える(仮)'},
-      {ID:id(),項目:'補機バッテリー',間隔km:'',間隔月:36,前回日付:'',前回km:'',メモ:'前回が分からない'}
+      {ID:id(),項目:'タイヤローテーション',間隔km:5000,間隔月:6,前回日付:'',前回km:'',メモ:'前後を入れ替える(仮)'}
     ],
     '期限': [
-      {ID:id(),項目:'車検',期限日:'2027-10-19',毎年:'',メモ:''},
-      {ID:id(),項目:'任意保険の更新',期限日:'2027-06-25',毎年:'○',メモ:''},
-      {ID:id(),項目:'自動車税の納付',期限日:'2026-05-31',毎年:'○',メモ:''}
+      {ID:id(),項目:'車検',期限日:'2027-10-01',毎年:'',メモ:''},
+      {ID:id(),項目:'任意保険の更新',期限日:'2027-06-01',毎年:'○',メモ:''}
     ],
     '車の情報': [
-      {ID:id(),区分:'基本',項目:'車名',内容:'アクア クロスオーバー'},
-      {ID:id(),区分:'部品の型番',項目:'タイヤ',内容:'185/60R16 86H'},
+      {ID:id(),区分:'基本',項目:'車名',内容:'（サンプル）'},
       {ID:id(),区分:'部品の型番',項目:'エンジンオイル',内容:'0W-20'}
     ]
   };
@@ -581,6 +570,17 @@ const FORMS = {
     hint:'「非表示」にすると、ホームの「期限が近いもの」に出ません<br>（車の情報の「期限」には残ります）' },
   '車の情報': { title:'車の情報', fields:[ ['区分','text','例：部品の型番'],['項目','text','例：ワイパー'],['内容','area'] ]}
 };
+// 給油の入力を楽にする：前回のスタンドを入れておき、距離・金額は目安を薄く出す
+function fuelLast(){ return DB['給油'].filter(r=>r.日付).sort((a,b)=>a.日付 < b.日付 ? 1 : -1)[0]; }
+function fuelNew(d){ const l = fuelLast(); return { 日付:d, 満タン:'○', スタンド: l && l.スタンド ? l.スタンド : '' }; }
+function fuelHelp(){
+  const q = k=>$('sheet').querySelector('[data-k="'+k+'"]'); if (!q('給油量L')) return;
+  const ck = curKm(); if (ck && q('走行距離km') && !q('走行距離km').value) q('走行距離km').placeholder = '前回 ' + kmf(ck.km) + '（それより大きい数）';
+  const lp = DB['給油'].filter(r=>num(r.金額円) && num(r.給油量L)).sort((a,b)=>a.日付 < b.日付 ? 1 : -1)[0];
+  const upd = ()=>{ const L = num(q('給油量L').value); const m = q('金額円'); if (!m) return;
+    m.placeholder = lp && L ? '約 ' + Math.round(L * num(lp.金額円) / num(lp.給油量L)).toLocaleString() + '（前回の単価で計算）' : '例：4900'; };
+  q('給油量L').addEventListener('input', upd);
+}
 let editing = null;
 function openForm(table, row){
   const spec = FORMS[table];
@@ -601,10 +601,12 @@ function openForm(table, row){
       h += '<div class="f"><label>'+esc(label)+'</label><textarea data-k="'+k+'">'+esc(val)+'</textarea></div>';
     } else {
       const it = type === 'date' ? 'date' : type === 'num' ? 'number' : 'text';
-      h += '<div class="f"><label>'+esc(label)+'</label><input type="'+it+'"'+(type==='num'?' inputmode="decimal" step="any"':'')+' data-k="'+k+'" value="'+esc(val)+'" placeholder="'+esc(opt||'')+'"'+(k==='内容'&&table==='記録'?' list="dlNames"':'')+'></div>';
+      h += '<div class="f"><label>'+esc(label)+'</label><input type="'+it+'"'+(type==='num'?' inputmode="decimal" step="any"':'')+' data-k="'+k+'" value="'+esc(val)+'" placeholder="'+esc(opt||'')+'"'+(k==='内容'&&table==='記録'?' list="dlNames"':k==='スタンド'&&table==='給油'?' list="dlStand"':k==='店'&&table==='記録'?' list="dlShop"':'')+'></div>';
     }
   });
   if (table === '記録') h += '<datalist id="dlNames">'+[...new Set(DB['記録'].map(r=>r.内容).filter(String))].slice(0,200).map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
+  if (table === '給油') h += '<datalist id="dlStand">'+[...new Set(DB['給油'].map(r=>r.スタンド).filter(String))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
+  if (table === '記録') h += '<datalist id="dlShop">'+[...new Set(DB['記録'].map(r=>r.店).filter(String))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
   if (spec.hint) h += '<div class="hint" style="margin-bottom:12px">'+spec.hint+'</div>';
   h += '<div class="btnRow">'+(v.ID ? '<button class="btn danger" id="fDel">消す</button>' : '')+'<button class="btn wide" id="fCancel">やめる</button><button class="btn main wide" id="fSave">保存</button></div>';
   $('sheet').innerHTML = h;
@@ -616,6 +618,7 @@ function openForm(table, row){
   $('fSave').onclick = saveForm;
   if ($('fDel')) $('fDel').onclick = delForm;
   $('sheetBg').classList.add('on');
+  if (table === '給油' && !v.ID) fuelHelp();
 }
 function closeForm(){ $('sheetBg').classList.remove('on'); editing = null; }
 function readForm(){
@@ -717,11 +720,11 @@ $('yPrev').onclick = ()=>{ costYear--; renderCost(); };
 $('yNext').onclick = ()=>{ costYear++; renderCost(); };
 $('fab').onclick = ()=>{
   const d = ymd(today());
-  if (tab === 'fuel') openForm('給油', { 日付:d, 満タン:'○' });
+  if (tab === 'fuel') openForm('給油', fuelNew(d));
   else if (tab === 'info') openForm(infoSub === 'items' ? '点検項目' : infoSub === 'dl' ? '期限' : '車の情報', {});
   else openForm('記録', { 日付:d, 種類:'整備', 状態:'済' });
 };
-$('btnFuelQuick').onclick = ()=>openForm('給油', { 日付: ymd(today()), 満タン:'○' });
+$('btnFuelQuick').onclick = ()=>openForm('給油', fuelNew(ymd(today())));
 $('btnRecQuick').onclick = ()=>openForm('記録', { 日付: ymd(today()), 種類:'整備', 状態:'済' });
 $('btnKm').onclick = ()=>openForm('記録', { 日付: ymd(today()), 種類:'走行距離', 内容:'走行距離の記録', 状態:'済' });
 
